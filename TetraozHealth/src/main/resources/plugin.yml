@@ -1,0 +1,11 @@
+name: TetraozHealth
+version: '${version}'
+main: com.github.tetraozmc.tetraozhealth.TetraozHealth
+api-version: '1.20'
+author: TetraozAdministration
+description: A health/disease plugin for Minecraft (Java port).
+
+permissions:
+  tetraozhealth.command:
+    description: Allows use of /tetraozhealth commands
+    default: op

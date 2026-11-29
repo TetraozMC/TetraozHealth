@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'com.github.tetraozmc'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    // Lamp is also mirrored on JitPack in case the Maven Central coordinates below change:
+    maven { url = 'https://jitpack.io' }
+}
+
+dependencies {
+    // Swap for spigot-api if you're not targeting Paper.
+    compileOnly 'io.papermc.paper:paper-api:1.20.4-R0.1-SNAPSHOT'
+
+    // Updated Lamp command framework
+    implementation 'io.github.revxrsal:lamp.common:4.0.1'
+    implementation 'io.github.revxrsal:lamp.bukkit:4.0.1'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+processResources {
+    filesMatching('plugin.yml') {
+        expand(version: project.version)
+    }
+}
+
+tasks.named('shadowJar') {
+    // Relocate Lamp so it doesn't clash with other plugins bundling it.
+    relocate 'revxrsal.commands', 'com.github.tetraozmc.tetraozhealth.libs.lamp'
+    archiveClassifier.set('')
+}
+
+tasks.named('build') {
+    dependsOn tasks.named('shadowJar')
+}
